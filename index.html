@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Q4 Drill 2</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #ff9a3c, #ff4e50);
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    background: #fff8f0;
+  }
+
+  h1 {
+    color: #b22222;
+    font-weight: bold;
+  }
+
+  .btn-primary {
+    background-color: #ff5722;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #e64a19;
+  }
+
+  .btn-dark {
+    background-color: #6d1b1b;
+    border: none;
+  }
+
+  .result-box {
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+  }
+
+  .cool { background: #ffcc80; }
+  .warm { background: #ffb74d; }
+  .hot { background: #ff7043; color: white; }
+  .very-hot { background: #e53935; color: white; }
+  .extreme { background: #8b0000; color: white; }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .table thead {
+    background-color: #b71c1c;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="card p-4">
+
+    <h1 class="text-center mb-3">🔥 Heat Index Checker</h1>
+    <p class="text-center">Find out how hot it <strong>feels</strong> based on temperature and humidity.</p>
+
+    <button class="btn btn-dark mb-3" onclick="toggleInstructions()">Toggle Instructions</button>
+
+    <div id="instructions" class="alert" style="display:none; background:#ffe0b2;">
+      <strong>Instructions:</strong><br>
+      1. Enter temperature in Celsius<br>
+      2. Enter humidity 1-100 (%)<br>
+      3. Click the button to calculate heat index
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Temperature (°C)</label>
+        <input type="number" id="temp" class="form-control" placeholder="e.g. 30">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Humidity (%)</label>
+        <input type="number" id="humidity" class="form-control" placeholder="e.g. 65">
+      </div>
+    </div>
+
+    <button class="btn btn-primary w-100" onclick="calculateHeatIndex()">Check Heat Index</button>
+
+    <div id="output" class="result-box text-center"></div>
+
+    <h4 class="mt-4">Reference Table</h4>
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Temperature (°C)</th>
+          <th>Humidity (%)</th>
+          <th>Heat Index (°C)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>20–24</td><td>30–50</td><td>≤27</td><td>Comfortable / Cool</td></tr>
+        <tr><td>25–27</td><td>40–60</td><td>28–32</td><td>Warm</td></tr>
+        <tr><td>28–31</td><td>50–70</td><td>33–37</td><td>Hot</td></tr>
+        <tr><td>32–35</td><td>60–80</td><td>38–41</td><td>Very Hot / Caution</td></tr>
+        <tr><td>36+</td><td>70–100</td><td>≥42</td><td>Extreme Heat / Danger</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<script>
+function toggleInstructions() {
+  let box = document.getElementById("instructions");
+  box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+
+function calculateHeatIndex() {
+
+  let t = parseFloat(document.getElementById("temp").value);
+  let h = parseFloat(document.getElementById("humidity").value);
+
+  if (isNaN(t) || isNaN(h)) {
+    alert("Please enter valid numbers!");
+    return;
+  }
+
+  let hi = t + (0.33 * h) - 4;
+
+  let status = "";
+  let colorClass = "";
+
+  if (hi <= 27) {
+    status = "Comfortable / Cool";
+    colorClass = "cool";
+  } else if (hi >= 28 && hi <= 32) {
+    status = "Warm";
+    colorClass = "warm";
+  } else if (hi >= 33 && hi <= 37) {
+    status = "Hot";
+    colorClass = "hot";
+  } else if (hi >= 38 && hi <= 41) {
+    status = "Very Hot / Caution";
+    colorClass = "very-hot";
+  } else {
+    status = "Extreme Heat / Danger";
+    colorClass = "extreme";
+  }
+
+  document.getElementById("output").innerHTML = `
+    <div class="${colorClass} p-3 rounded">
+      <h4>Heat Index: ${hi.toFixed(2)}°C</h4>
+      <p>Status: <strong>${status}</strong></p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
